@@ -1,26 +1,581 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f5ef;
+  --ink: #252921;
+  --muted: #555b50;
+  --line: #c8c9bd;
+  --gutter: clamp(1.05rem, 3.2vw, 3.25rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #2143a2;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 20;
+  background: white;
+  padding: .8rem 1rem;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font-size: 1.3rem;
+  letter-spacing: -.085em;
+  font-weight: 900;
+}
+
+.wordmark span {
+  color: #777960;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2.5vw, 2.4rem);
+  font-size: .85rem;
+}
+
+.site-nav a {
+  position: relative;
+  font-weight: 550;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .35rem;
+}
+
+.menu-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: .65rem .85rem;
+  border-radius: 2rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: none;
+}
+
+.home {
+  padding: clamp(1.5rem, 3vw, 3.7rem) var(--gutter) 0;
+}
+
+.home-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.home-intro h1 {
+  font-size: clamp(2.35rem, 5.65vw, 6.8rem);
+  line-height: .96;
+  letter-spacing: -.076em;
+  font-weight: 750;
+}
+
+.home-intro p {
+  max-width: 13rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.theme-restaurant {
+  --panel: #e9d694;
+  --panel-dark: #4a3822;
+}
+
+.theme-spa {
+  --panel: #eacbcc;
+  --panel-dark: #563238;
+}
+
+.theme-medic {
+  --panel: #ccdcea;
+  --panel-dark: #263d54;
+}
+
+.theme-apartments {
+  --panel: #dce5c5;
+  --panel-dark: #39492a;
+}
+
+/* Homepage: angled venue panels */
+.panels {
+  --panel-slant: clamp(2.4rem, 4vw, 4.5rem);
+  display: flex;
+  min-height: clamp(30rem, 64vh, 39rem);
+  isolation: isolate;
+  border: 1px solid var(--ink);
+  overflow: hidden;
+  border-radius: .25rem;
+  background: var(--ink);
+}
+
+.venue-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  position: relative;
+  color: var(--panel-dark);
+  background: var(--panel);
+  border-right: 1px solid var(--ink);
+  overflow: hidden;
+  transition: flex-grow .48s cubic-bezier(.22, .7, .25, 1);
+}
+
+.venue-panel:last-child {
+  border-right: 0;
+}
+
+/* All photographs stay upright; only the panel's silhouette is clipped. */
+.panel-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 67%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.panel-image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform .6s cubic-bezier(.22, .7, .25, 1);
+}
+
+.panel-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 37%,
+      var(--panel) 100%);
+  pointer-events: none;
+}
+
+.panel-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1.05rem, 2vw, 2.1rem);
+}
+
+.panel-content h2 {
+  font-size: clamp(1.6rem, 2.6vw, 3.2rem);
+  font-weight: 740;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.panel-content p {
+  margin-top: .75rem;
+  min-height: 3.5em;
+  max-width: 18rem;
+  line-height: 1.4;
+  font-size: .93rem;
+}
+
+.panel-action {
+  margin-top: 1.6rem;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: .3rem;
+  border-top: 1px solid currentColor;
+  padding-top: .75rem;
+  font-weight: bold;
+  font-size: .85rem;
+}
+
+.panel-action span {
+  font-size: 1.55rem;
+  transition: transform .24s;
+}
+
+.venue-panel:focus-visible {
+  z-index: 2;
+  outline-offset: -5px;
+}
+
+.venue-panel:focus-visible .panel-action {
+  text-decoration: underline;
+  text-underline-offset: .3rem;
+}
+
+@media (min-width: 1050px) {
+
+  /* Neighbouring trapezoids overlap in their bounding boxes, not visually. */
+  .venue-panel {
+    border-right: 0;
+    clip-path: polygon(var(--panel-slant) 0,
+        100% 0,
+        calc(100% - var(--panel-slant)) 100%,
+        0 100%);
+  }
+
+  .venue-panel:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--panel-slant));
+  }
+
+  .venue-panel:first-child {
+    clip-path: polygon(0 0, 100% 0,
+        calc(100% - var(--panel-slant)) 100%, 0 100%);
+  }
+
+  .venue-panel:last-child {
+    clip-path: polygon(var(--panel-slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* A thin diagonal separator on the three interior boundaries. */
+  .venue-panel:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: var(--ink);
+    clip-path: polygon(calc(100% - 1px) 0, 100% 0,
+        calc(100% - var(--panel-slant)) 100%,
+        calc(100% - var(--panel-slant) - 1px) 100%);
+    pointer-events: none;
+  }
+
+  .panel-content {
+    padding-inline-start: calc(var(--panel-slant) * .5 + 1rem);
+    padding-inline-end: calc(var(--panel-slant) + 1rem);
+  }
+
+  .venue-panel:first-child .panel-content {
+    padding-inline-start: 1.3rem;
+  }
+
+  .venue-panel:last-child .panel-content {
+    padding-inline-end: 1.3rem;
+  }
+
+  .venue-panel:focus-visible {
+    flex-grow: 1.3;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .venue-panel:hover .panel-image {
+    transform: scale(1.055);
+  }
+
+  .venue-panel:hover .panel-action span {
+    transform: translate(.15rem, -.15rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1050px) {
+  .venue-panel:hover {
+    flex-grow: 1.3;
+  }
+}
+
+.venue-page {
+  padding: 2.5rem var(--gutter);
+}
+
+.back-link {
+  display: inline-block;
+  font-size: .9rem;
+  margin-bottom: 1.4rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.venue-hero {
+  min-height: min(48vh, 34rem);
+  background: var(--panel);
+  color: var(--panel-dark);
+  padding: clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: .25rem;
+}
+
+.venue-hero h1 {
+  font-size: clamp(2.4rem, 7vw, 7.5rem);
+  line-height: .96;
+  letter-spacing: -.07em;
+}
+
+.venue-hero p {
+  margin-top: 1.2rem;
+  line-height: 1.5;
+  font-size: 1.1rem;
+}
+
+.venue-symbol {
+  font-size: clamp(2rem, 8vw, 7rem);
+  line-height: 1;
+}
+
+.venue-content {
+  margin: 3rem 0 1rem;
+}
+
+.venue-content h2 {
+  font-size: 1.4rem;
+}
+
+.venue-sections {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.venue-sections section {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.venue-sections h3 {
+  font-size: 1.1rem;
+}
+
+.venue-sections p {
+  color: var(--muted);
+  line-height: 1.4;
+  margin-top: .75rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer h2 {
+  font-size: .95rem;
+}
+
+.site-footer p {
+  font-size: .86rem;
+  color: var(--muted);
+  margin-top: .45rem;
+}
+
+.footer-link {
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.page-enter {
+  animation: appear .35s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1049px) {
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .venue-panel {
+    min-height: 23rem;
+  }
+
+  .venue-panel:nth-child(2) {
+    border-right: 0;
+  }
+
+  .venue-panel:nth-child(-n+2) {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .panel-content h2 {
+    font-size: clamp(1.85rem, 4vw, 3rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    display: none;
+    flex: 1 0 100%;
+    padding: 1rem 0 .4rem;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-nav a {
+    padding: .85rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .home-intro {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-intro p {
+    margin-top: .9rem;
+    max-width: none;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .venue-panel {
+    border-right: 0;
+    min-height: 23rem;
+  }
+
+  .venue-panel:nth-child(-n+3) {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .panel-content {
+    padding: 1.4rem;
+  }
+
+  .panel-content p {
+    min-height: 0;
+  }
+
+  .panel-action {
+    margin-top: 1.1rem;
+  }
+
+  .venue-hero {
+    min-height: 15rem;
+  }
+
+  .venue-symbol {
+    display: none;
+  }
+
+  .venue-sections {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

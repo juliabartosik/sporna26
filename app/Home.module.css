@@ -1,0 +1,232 @@
+.home {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0;
+  font-family: var(--font-geist-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f7f6f2;
+  color: #242720;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.3rem, 3vh, 2.8rem) var(--gutter, 2rem);
+}
+
+.brand {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  font-weight: 720;
+  letter-spacing: -.065em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.brand span {
+  color: #777960;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 3.8rem);
+  font-weight: 450;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+
+.intro h1 span {
+  color: #66695e;
+}
+
+.panels {
+  --slant: clamp(3rem, 5.2vw, 6.5rem);
+  flex: 1 1 auto;
+  min-height: 29rem;
+  display: flex;
+  isolation: isolate;
+  overflow: hidden;
+  background: #292d26;
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+  background: #292d26;
+  isolation: isolate;
+  transition: flex-grow .58s cubic-bezier(.22,.7,.25,1);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.015);
+  transition: transform .75s cubic-bezier(.22,.7,.25,1);
+}
+
+/* Only darken the photograph where the white labels actually need contrast. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(13 17 13 / 5%) 0%,
+    rgb(13 17 13 / 9%) 35%,
+    rgb(13 17 13 / 34%) 58%,
+    rgb(13 17 13 / 75%) 83%,
+    rgb(13 17 13 / 87%) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 2rem 1.5rem 2.35rem;
+}
+
+.content h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 2.8vw, 3.5rem);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-top: 1.25rem;
+  font-size: .9rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.8rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.panel:focus-visible {
+  z-index: 3;
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+.panel:focus-visible .arrow {
+  background: #fff;
+  color: #292d26;
+}
+
+@media (min-width: 1050px) {
+  /* Clip the link, not its children: photographs and letters stay straight. */
+  .panel {
+    clip-path: polygon(
+      var(--slant) 0,
+      100% 0,
+      calc(100% - var(--slant)) 100%,
+      0 100%
+    );
+  }
+
+  .panel:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--slant));
+  }
+
+  .panel:first-child {
+    clip-path: polygon(
+      0 0, 100% 0,
+      calc(100% - var(--slant)) 100%, 0 100%
+    );
+  }
+
+  .panel:last-child {
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .content {
+    padding-inline-start: calc(var(--slant) * .38 + 1.25rem);
+    padding-inline-end: calc(var(--slant) + 1.25rem);
+    padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .panel:first-child .content {
+    padding-inline-start: var(--gutter, 2rem);
+  }
+
+  .panel:last-child .content {
+    padding-inline-end: var(--gutter, 2rem);
+  }
+
+  .panel:focus-visible { flex-grow: 1.42; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover .image { transform: scale(1.075); }
+  .panel:hover .arrow {
+    background: #fff;
+    color: #292d26;
+    transform: translate(.15rem, -.15rem);
+  }
+}
+
+@media (min-width: 1050px) and (hover: hover) and (pointer: fine) {
+  .panel:hover { flex-grow: 1.42; }
+}
+
+@media (max-width: 1049px) {
+  .home { min-height: auto; }
+  .panels {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+  }
+  .panel { min-height: clamp(22rem, 46vh, 31rem); }
+  .content { padding: clamp(1.25rem, 3vw, 2.4rem); }
+  .content h2 { font-size: clamp(1.85rem, 4.5vw, 3rem); }
+}
+
+@media (max-width: 720px) {
+  .intro { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 1.7rem var(--gutter, 1.2rem); }
+  .intro h1 { font-size: clamp(1.85rem, 6.4vw, 2.9rem); }
+  .intro h1 span { display: block; }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .panel { min-height: clamp(17rem, 42vh, 23rem); }
+  .content { padding: 1.35rem var(--gutter, 1.2rem); }
+  .content h2 { font-size: clamp(1.85rem, 6.5vw, 2.7rem); }
+  .action { margin-top: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .image, .arrow { transition: none; }
+}
