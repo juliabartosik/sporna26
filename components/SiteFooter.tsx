@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { venues } from "@/lib/venues";
 import { siteConfig } from "@/lib/siteConfig";
 import styles from "./SiteFooter.module.css";
@@ -13,7 +12,7 @@ const venueColors = {
 };
 
 export default async function SiteFooter() {
-  const year = await getCurrentYear();
+  const year = 2026;
   const { name, contact, legalLinks } = siteConfig;
   const hasContact = Boolean(
     contact.address.length || contact.phone || contact.email || contact.directionsUrl
@@ -120,12 +119,4 @@ export default async function SiteFooter() {
       </div>
     </footer>
   );
-}
-
-async function getCurrentYear(): Promise<number> {
-  "use cache";
-
-  cacheLife("days");
-
-  return new Date().getFullYear();
 }

@@ -1,12 +1,22 @@
 import type { NextConfig } from "next";
 
+const isPreview = process.env.STATIC_PREVIEW === "true";
+const basePath = isPreview ? "/sporna26" : "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  basePath,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+  ...(isPreview && {
+    output: "export",
+    trailingSlash: true,
+  }),
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !isPreview,
+  partialPrefetching: !isPreview,
   turbopack: {
     rules: {
       "*.css": {
@@ -16,7 +26,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    unoptimized: process.env.NODE_ENV === "development",
+    unoptimized: isPreview || process.env.NODE_ENV === "development",
   },
 };
 
