@@ -6,6 +6,7 @@ import VenueSection from "@/components/venues/VenueSection";
 import FilterableCatalog from "@/components/venues/FilterableCatalog";
 import ReservationInfo from "@/components/venues/ReservationInfo";
 import styles from "@/components/venues/Venue.module.css";
+import VenueGallery from "@/components/venues/VenueGallery";
 
 const venue = venues[2];
 
@@ -28,7 +29,6 @@ export default function Page() {
         <VenueSection
           id="specjalisci"
           title="Specjaliści"
-          description="Poniższe profile są fikcyjnymi przykładami, a nie listą rzeczywiście przyjmujących lekarzy."
         >
           <div className={styles.specialistGrid}>
             {specialists.map((item) => (
@@ -40,9 +40,10 @@ export default function Page() {
             ))}
           </div>
         </VenueSection>
-        <VenueSection id="uslugi" title="Usługi i cennik" description="Przykładowe rodzaje konsultacji oraz ich orientacyjny czas.">
+        <VenueSection id="uslugi" title="Usługi i cennik">
           <FilterableCatalog items={medicalServices} />
         </VenueSection>
+        <VenueGallery venue="medic" />
         <ReservationInfo
           id="rezerwacja"
           title="Umów wizytę"

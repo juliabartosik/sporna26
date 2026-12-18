@@ -6,6 +6,7 @@ import VenueSection from "@/components/venues/VenueSection";
 import FilterableCatalog from "@/components/venues/FilterableCatalog";
 import ReservationInfo from "@/components/venues/ReservationInfo";
 import styles from "@/components/venues/Venue.module.css";
+import VenueGallery from "@/components/venues/VenueGallery";
 
 const venue = venues[0];
 
@@ -28,8 +29,8 @@ export default function Page() {
         <VenueSection id="menu" title="Menu" description="Wybierz coś dla siebie — od lekkiego lunchu po spokojną kolację.">
           <FilterableCatalog items={restaurantMenu} />
         </VenueSection>
-
-        <VenueSection id="godziny" title="Godziny otwarcia" description="Przykładowy harmonogram pracy restauracji.">
+        <VenueGallery venue="restaurant" />
+        <VenueSection id="godziny" title="Godziny otwarcia">
           <dl className={styles.schedule}>
             {restaurantHours.map((entry) => (
               <div key={entry.days}>

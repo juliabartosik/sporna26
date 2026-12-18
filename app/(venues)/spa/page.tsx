@@ -6,6 +6,7 @@ import VenueSection from "@/components/venues/VenueSection";
 import FilterableCatalog from "@/components/venues/FilterableCatalog";
 import ReservationInfo from "@/components/venues/ReservationInfo";
 import styles from "@/components/venues/Venue.module.css";
+import VenueGallery from "@/components/venues/VenueGallery";
 
 const venue = venues[1];
 
@@ -25,7 +26,8 @@ export default function Page() {
         actionHref="#zabiegi"
       />
       <div className={styles.container}>
-        <VenueSection id="zabiegi" title="Zabiegi i cennik" description="Porównaj rodzaje zabiegów, czas trwania oraz przykładowe ceny.">
+        <VenueGallery venue="spa" />
+        <VenueSection id="zabiegi" title="Zabiegi i cennik">
           <FilterableCatalog items={spaTreatments} />
         </VenueSection>
         <VenueSection id="pakiety" title="Pakiety SPA" description="Połączenia zabiegów dla osób, które chcą spędzić w SPA więcej czasu.">

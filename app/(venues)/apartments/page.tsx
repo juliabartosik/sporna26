@@ -28,7 +28,7 @@ export default function Page() {
         <VenueSection id="mieszkania" title="Nasze apartamenty" description="Porównaj metraż, wyposażenie, liczbę gości i przykładową cenę za noc.">
           <ApartmentList apartments={apartments} />
         </VenueSection>
-        <VenueSection id="pobyt" title="Informacje o pobycie" description="Przykładowe warunki zameldowania i wymeldowania.">
+        <VenueSection id="pobyt" title="Informacje o pobycie">
           <dl className={styles.schedule}>
             {stayInfo.map((entry) => (
               <div key={entry.label}>
