@@ -48,7 +48,10 @@ export default async function SiteFooter() {
         </nav>
 
         <section className={styles.contact} aria-labelledby="footer-contact">
-          <h2 id="footer-contact">Kontakt</h2>
+          <h2 id="footer-contact">
+            <Link href="/kontakt" className={styles.contact}>
+              Kontakt <span aria-hidden="true">↗</span>
+            </Link></h2>
 
           {hasContact ? (
             <address className={styles.address}>

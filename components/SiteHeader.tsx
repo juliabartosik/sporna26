@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { venues } from "@/lib/venues";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -12,7 +13,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="wordmark" href="/" onClick={() => setMenuOpen(false)}>
-        Sporna26<span>.</span>
+        {siteConfig.name}<span>.</span>
       </Link>
       <button
         type="button"
@@ -42,7 +43,13 @@ export default function SiteHeader() {
             </Link>
           );
         })}
-        <a href="#kontakt" onClick={() => setMenuOpen(false)}>Kontakt</a>
+        <Link
+          href="/kontakt"
+          aria-current={pathname === "/kontakt" ? "page" : undefined}
+          onClick={() => setMenuOpen(false)}
+        >
+          Kontakt
+        </Link>
       </nav>
     </header>
   );

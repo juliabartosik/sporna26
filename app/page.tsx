@@ -3,6 +3,7 @@ import Link from "next/link";
 import { venues } from "@/lib/venues";
 import { siteConfig } from "@/lib/siteConfig";
 import styles from "./Home.module.css";
+import HomeFooter from "@/components/HomeFooter";
 
 export default function Home() {
   return (
@@ -41,6 +42,7 @@ export default function Home() {
           </Link>
         ))}
       </section>
+      <HomeFooter />
     </main>
   );
 }

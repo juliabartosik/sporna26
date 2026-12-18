@@ -1,0 +1,92 @@
+.footer {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "admin center contact";
+  align-items: center;
+  gap: .65rem 1rem;
+  padding: .8rem var(--gutter, 2rem);
+  min-height: 3.25rem;
+  background: #292d26;
+  color: #bfc2b7;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+.admin {
+  grid-area: admin;
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+
+.center {
+  grid-area: center;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+  text-align: center;
+}
+
+.copyright {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.legal {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+
+.contact {
+  grid-area: contact;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #f7f5ef;
+  font-weight: 600;
+}
+
+.contact span {
+  transition: transform .2s ease;
+}
+
+.footer a:hover {
+  color: #f7f5ef;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.contact:hover span {
+  transform: translate(.12rem, -.12rem);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #f7f5ef;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "admin contact"
+      "center center";
+    padding: .85rem var(--gutter, 1.2rem);
+    row-gap: .85rem;
+  }
+
+  .center {
+    border-top: 1px solid #65695d;
+    padding-top: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact span { transition: none; }
+}

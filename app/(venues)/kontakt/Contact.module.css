@@ -1,0 +1,274 @@
+.page {
+  --surface: #f7f6f2;
+  --card: #ffffff;
+  --text: #242720;
+  --muted: #60655c;
+  --line: #d7d9d2;
+  --dark: #292d26;
+  --accent: #e4e6e0;
+  background: var(--surface);
+  color: var(--text);
+  min-width: 0;
+  font-family: var(--font-geist-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page :is(h1,h2,h3,p) { margin: 0; }
+.container {
+  width: min(100%, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--gutter, 2rem);
+}
+
+.intro {
+  padding-block: clamp(2.2rem, 5vw, 4.5rem) clamp(2rem, 4.5vw, 3.5rem);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--muted);
+  font-size: .88rem;
+  margin-bottom: 1.65rem;
+}
+.back:hover { color: var(--text); text-decoration: underline; text-underline-offset: .22em; }
+.intro h1 {
+  font-size: clamp(3rem, 6vw, 6.4rem);
+  line-height: .96;
+  letter-spacing: -.062em;
+  font-weight: 450;
+}
+.intro p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(.98rem, 1.4vw, 1.15rem);
+  line-height: 1.5;
+}
+.location {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+}
+.addressPanel {
+  min-width: 0;
+  align-self: stretch;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.addressPanel h2, .mapHeader h2 {
+  font-weight: 550;
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  letter-spacing: -.02em;
+}
+.addressPanel .name {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  font-weight: 500;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
+}
+.address {
+  font-style: normal;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  margin-block: 1rem 2rem;
+  overflow-wrap: anywhere;
+}
+.mapsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: .8rem 1rem;
+  min-height: 2.9rem;
+  border-radius: 2rem;
+  font-size: .86rem;
+  font-weight: 550;
+  transition: background .2s, color .2s;
+}
+.mapsLink:hover { background: var(--dark); color: var(--card); }
+.addressPanel .externalNote { color: var(--muted); font-size: .78rem; line-height: 1.45; margin-top: .75rem; }
+
+.map {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+}
+.mapHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem 1rem;
+  padding: 1rem 1.3rem;
+}
+.withdraw {
+  border: none;
+  background: transparent;
+  padding: .35rem 0;
+  color: var(--text);
+  font: inherit;
+  font-size: .86rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.iframe, .mapPlaceholder {
+  width: 100%;
+  min-height: clamp(20rem, 40vw, 28rem);
+  flex: 1;
+  border: 0;
+}
+.iframe { display: block; }
+.mapPlaceholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.3rem, 3vw, 2.5rem);
+  border-block: 1px solid var(--line);
+  background: #e9ebe5;
+}
+.mapPlaceholderContent { width: min(100%, 29rem); text-align: center; }
+.mapPlaceholderContent .provider {
+  color: var(--muted);
+  font-size: .82rem;
+  margin-bottom: .85rem;
+  font-weight: 550;
+}
+.mapPlaceholderContent h3 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  margin-bottom: .9rem;
+}
+.mapPlaceholderContent p:not(.provider) {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.privacyLink {
+  display: inline-block;
+  color: var(--text);
+  font-size: .82rem;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  margin-top: 1rem;
+}
+.consentButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin: 1.15rem auto 0;
+  padding: .85rem 1.2rem;
+  min-height: 2.9rem;
+  border-radius: 2rem;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 550;
+  border: 1px solid var(--dark);
+  background: var(--dark);
+  color: var(--card);
+  cursor: pointer;
+  transition: background .2s;
+}
+.consentButton:hover { background: #41483d; }
+.map .mapNote {
+  padding: .8rem 1.3rem;
+  font-size: .76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.venues { padding-block: clamp(3rem, 6vw, 5rem); }
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.sectionHeading h2 {
+  font-size: clamp(1.9rem, 3.2vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-weight: 500;
+}
+.sectionHeading p { max-width: 25rem; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+.venueGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.venueCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: clamp(1.15rem, 2vw, 1.65rem);
+}
+.venueCard h3 {
+  font-weight: 550;
+  letter-spacing: -.025em;
+  font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+}
+.venuePhone {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding-bottom: 1.5rem;
+}
+.phoneLabel, .example { color: var(--muted); font-size: .78rem; }
+.phone { color: var(--text); font-weight: 550; font-size: clamp(.95rem, 1.25vw, 1.1rem); overflow-wrap: anywhere; }
+a.phone:hover { text-decoration: underline; text-underline-offset: .2em; }
+.venueLink {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  padding-top: .9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font-size: .88rem;
+  font-weight: 550;
+}
+.venueLink:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid #536e4a;
+  outline-offset: 3px;
+}
+@media (max-width: 950px) {
+  .location { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .venueGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .addressPanel .name { margin-top: 1.7rem; }
+  .iframe, .mapPlaceholder { min-height: 24rem; }
+}
+@media (max-width: 540px) {
+  .venueGrid { grid-template-columns: minmax(0, 1fr); }
+  .mapPlaceholder { padding: 1.4rem 1rem; }
+  .mapHeader, .map .mapNote { padding-inline: 1rem; }
+  .iframe { min-height: 20rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page * { transition: none !important; }
+}

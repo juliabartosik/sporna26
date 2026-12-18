@@ -20,7 +20,16 @@ export default function VenueHero({
   return (
     <section className={styles.hero} aria-labelledby="venue-title">
       <div className={styles.heroImage} aria-hidden="true">
-        <Image src={image} alt="" fill sizes="100vw" className={styles.photo} />
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          preload
+          className={styles.photo}
+        />
       </div>
       <Link href="/" className={styles.backLink}>
         <span aria-hidden="true">←</span> Wszystkie przestrzenie

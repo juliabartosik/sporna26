@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./Venue.module.css";
 
 type Props = {
@@ -13,9 +14,9 @@ export default function ReservationInfo({ id, title, description }: Props) {
         <h2 id={`${id}-heading`}>{title}</h2>
         <p>{description}</p>
       </div>
-      <a href="/" className={styles.contactAction}>
+      <Link href="/kontakt" className={styles.contactAction}>
         Kontakt z obiektem <span aria-hidden="true">↗</span>
-      </a>
+      </Link>
     </section>
   );
 }
