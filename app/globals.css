@@ -164,7 +164,6 @@ p {
   --panel-dark: #39492a;
 }
 
-/* Homepage: angled venue panels */
 .panels {
   --panel-slant: clamp(2.4rem, 4vw, 4.5rem);
   display: flex;
@@ -192,7 +191,6 @@ p {
   border-right: 0;
 }
 
-/* All photographs stay upright; only the panel's silhouette is clipped. */
 .panel-photo {
   position: absolute;
   inset: 0 0 auto;

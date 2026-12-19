@@ -13,10 +13,21 @@
 
 .main {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: clamp(2rem, 5vw, 6rem);
+  grid-template-columns:
+    minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 5rem);
   row-gap: 2rem;
-  padding-bottom: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.brand {
+  grid-column: auto;
+  align-self: center;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .logo {
@@ -35,15 +46,23 @@
 }
 
 .brand p {
-  margin-top: 1.2rem;
+  margin: 1rem 0 0;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--footer-muted);
 }
 
+.navigation,
+.contact {
+  justify-self: center;
+  align-self: start;
+  width: min(100%, 17rem);
+  min-width: 0;
+}
+
 .navigation h2,
 .contact h2 {
-  margin: 0 0 1.15rem;
+  margin: 0 0 1rem;
   font-size: .88rem;
   font-weight: 700;
   letter-spacing: .01em;
@@ -63,10 +82,11 @@
   display: flex;
   align-items: center;
   gap: .75rem;
-  padding: .5rem 0;
+  padding: .45rem 0;
   color: var(--footer-fg);
   font-size: .95rem;
-  max-width: 17rem;
+  line-height: 1.5;
+  max-width: 100%;
 }
 
 .marker {
@@ -77,7 +97,6 @@
   border-radius: 1px;
 }
 
-/* Shared neutral accent; the venue links no longer use pastel colors. */
 .restaurant,
 .spa,
 .medical,
@@ -86,6 +105,7 @@
 }
 
 .arrow {
+  flex-shrink: 0;
   margin-inline-start: auto;
   color: var(--footer-muted);
   transition: transform .2s ease;
@@ -106,6 +126,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: .65rem;
+  padding-top: .45rem;
   color: var(--footer-muted);
   font-size: .95rem;
   font-style: normal;
@@ -128,7 +149,9 @@
 .bottom {
   min-height: 4.2rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns:
+    minmax(0, 1fr) auto minmax(0, 1fr);
+
   align-items: center;
   gap: 1rem 2rem;
   padding: 1rem 0;
@@ -152,6 +175,10 @@
   text-align: center;
 }
 
+.bottomCenter p {
+  margin: 0;
+}
+
 .legal {
   display: flex;
   justify-content: center;
@@ -168,24 +195,69 @@
   color: var(--footer-fg);
 }
 
+.adminLink:hover,
+.legal a:hover,
+.backTop:hover {
+  color: var(--footer-fg);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
 .footer a:focus-visible {
-  outline: 2px solid #f7f5ef;
+  outline: 2px solid var(--footer-fg);
   outline-offset: 4px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) and (orientation: portrait),
+(max-width: 720px) {
+
   .main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    max-width: 52rem;
+    margin-inline: auto;
+
+    column-gap: clamp(1.5rem, 5vw, 4rem);
+    row-gap: 2rem;
   }
 
   .brand {
     grid-column: 1 / -1;
+    justify-self: center;
+    align-self: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    text-align: center;
+
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--footer-line);
+  }
+
+  .logo {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+  }
+
+  .brand p {
+    margin-top: .85rem;
+  }
+
+  .navigation,
+  .contact {
+    justify-self: center;
+    align-self: start;
+    width: min(100%, 16rem);
   }
 }
 
 @media (max-width: 760px) {
+
   .bottom {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .adminLink {
@@ -203,6 +275,69 @@
     grid-row: 2;
   }
 }
+
+@media (max-width: 560px) {
+
+  .footer {
+    padding-top: 2rem;
+  }
+
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  .brand {
+    grid-column: auto;
+    padding-bottom: 1.5rem;
+  }
+
+  .logo {
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+  }
+
+  .navigation,
+  .contact {
+    width: min(100%, 18rem);
+    justify-self: center;
+  }
+
+  .navigation h2,
+  .contact h2 {
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .venueLink {
+    padding: .65rem 0;
+  }
+
+  .contact {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--footer-line);
+  }
+
+  .address {
+    align-items: center;
+    text-align: center;
+    gap: .85rem;
+    padding-top: 0;
+  }
+
+  .pending {
+    text-align: center;
+  }
+
+  .bottom {
+    padding-block: 1.25rem;
+  }
+
+  .legal {
+    gap: .5rem 1rem;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .footer * {
