@@ -227,6 +227,8 @@
   .panels {
     --tablet-slant: clamp(30px, 5vw, 82px);
 
+    --tablet-slant: clamp(30px, 5vw, 82px);
+
     display: grid;
 
     grid-template-columns:
